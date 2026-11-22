@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caterpillar hiring events</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}a{color:inherit;text-decoration:none}body{line-height:1.5;-webkit-font-smoothing:antialiased}</style>
+<style id="caterpillar-brand">
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:#fff;color:#000;font-size:15px}
+.vz-wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.vz-top{background:#000;border-bottom:4px solid #ffcd11}
+.vz-top .vz-wrap{height:72px;display:flex;align-items:center;justify-content:space-between}
+.vz-word{font-size:26px;font-weight:800;letter-spacing:.05em;color:#ffcd11;line-height:1}
+.vz-pow{font-size:13px;color:#bdbdbd}
+.vz-pow b{color:#fff;font-weight:700}
+.vz-pill{display:inline-block;border-radius:2px;padding:12px 24px;font-size:15px;font-weight:700;line-height:1;cursor:pointer;border:0;font-family:inherit}
+.vz-pill.red{background:#ffcd11;color:#000}
+.vz-pill.black{background:#000;color:#fff}
+.vz-kicker{font-size:15px;font-weight:700;padding-left:10px;border-left:4px solid #ffcd11;line-height:1.1;margin-bottom:14px}
+h1.vz-h1{font-size:44px;line-height:1.05;font-weight:800;letter-spacing:-.03em;margin:0}
+.vz-facts{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:22px;font-size:15px}
+.vz-facts b{font-weight:700;margin-right:8px}
+.vz-foot{border-top:1px solid #d8dada;margin-top:56px}
+.vz-foot .vz-wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:22px;padding-bottom:26px;font-size:13px;color:#6f7171}
+.vz-foot b{color:#000}
+@media (max-width:900px){
+  h1.vz-h1{font-size:32px}
+  .vz-top .vz-wrap{height:60px}
+  .vz-word{font-size:21px}
+  .vz-pow{display:none}
+  .vz-facts{gap:8px 24px}
+}
+
+.vz-head{padding:44px 0 0}
+.vz-find{margin-top:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.vz-find input{width:420px;max-width:100%;font:inherit;font-size:17px;padding:14px 16px;border:1px solid #000;border-radius:4px;color:#000}
+.vz-find input::placeholder{color:#6f7171}
+.vz-count{font-size:15px;color:#6f7171}
+.vz-list{margin-top:26px;border-top:2px solid #000}
+.vz-row{display:grid;grid-template-columns:1.2fr 1.3fr 1fr auto;gap:24px;align-items:baseline;padding:17px 0;border-bottom:1px solid #d8dada;font-size:16px;color:#000}
+.vz-row .c{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.vz-row .f{color:#333}
+.vz-row .go{text-decoration:underline;text-underline-offset:3px}
+.vz-none{display:none;padding:22px 0;font-size:16px;color:#333}
+.vz-back{display:inline-block;margin-bottom:22px;font-size:15px;color:#000;text-decoration:underline;text-underline-offset:3px}
+.vz-back[hidden]{display:none}
+@media (max-width:900px){
+  .vz-row{grid-template-columns:1fr auto;gap:2px 16px;padding:14px 0}
+  .vz-row .c{grid-column:1}
+  .vz-row .d,.vz-row .f{grid-column:1;font-size:15px}
+  .vz-row .go{grid-column:2;grid-row:1}
+}
+</style>
+</head>
+<body>
+
+<header class="vz-top"><div class="vz-wrap"><span class="vz-word">CATERPILLAR</span><span class="vz-pow">Hiring events powered by <b>JobFairX</b></span></div></header>
+
+<section class="vz-head"><div class="vz-wrap">
+  <a class="vz-back" id="vzBack" href="share-preview.html" hidden>&larr; Back to <span id="vzBackCity"></span></a>
+  <div class="vz-kicker">Welding and production hiring events</div>
+  <h1 class="vz-h1">Find the event in your city</h1>
+  <div class="vz-find"><input id="vzFind" type="text" placeholder="Type a city or state" aria-label="Type a city or state" oninput="vzFilter()" autocomplete="off"><span class="vz-count" id="vzCount">4 events</span></div>
+  <div class="vz-list" id="vzList">
+    <a class="vz-row" data-k="athens, ga georgia" href="share-preview.html?event=chicago"><span class="c">Athens, GA</span><span class="d">Wednesday, January 13, 2027</span><span class="f">In-person interviews</span><span class="go">View event</span></a>
+    <a class="vz-row" data-k="athens, ga georgia" href="share-preview.html?event=boston"><span class="c">Athens, GA</span><span class="d">Tuesday, January 19, 2027</span><span class="f">Video interviews</span><span class="go">View event</span></a>
+    <a class="vz-row" data-k="atlanta, ga georgia" href="share-preview.html?event=losangeles"><span class="c">Atlanta, GA</span><span class="d">Wednesday, January 13, 2027</span><span class="f">Video interviews</span><span class="go">View event</span></a>
+    <a class="vz-row" data-k="augusta, ga georgia" href="share-preview.html?event=newyork"><span class="c">Augusta, GA</span><span class="d">Wednesday, January 13, 2027</span><span class="f">Phone interviews</span><span class="go">View event</span></a>
+    <div class="vz-none" id="vzNone">No event matches that yet. Try a nearby city.</div>
+  </div>
+</div></section>
+
+<footer class="vz-foot"><div class="vz-wrap"><span></span><span>Sample page prepared for Caterpillar. Not a live event.</span></div></footer>
+
+
+<script>
+function vzFilter(){
+  var q = document.getElementById('vzFind').value.trim().toLowerCase(), n = 0;
+  document.querySelectorAll('.vz-row').forEach(function(r){ var on = !q || r.getAttribute('data-k').indexOf(q) !== -1; r.style.display = on ? '' : 'none'; if (on) n++; });
+  document.getElementById('vzCount').textContent = n + (n === 1 ? ' event' : ' events');
+  document.getElementById('vzNone').style.display = n ? 'none' : 'block';
+}
+/* back link: only when the list was opened from an event page ("Not in ...? See all events") */
+(function () {
+  var CITIES = {"chicago":{"city":"Athens","jobs":["am","sam"]},"boston":{"city":"Athens","jobs":["am"]},"losangeles":{"city":"Atlanta","jobs":["am","sam","sae"]},"newyork":{"city":"Augusta","jobs":["am","ae"]}};
+  var p = new URLSearchParams(location.search);
+  var from = (p.get('from') || '').toLowerCase(), job = (p.get('job') || '').toLowerCase();
+  var c = CITIES.hasOwnProperty(from) ? CITIES[from] : null;
+  if (!c) return;
+  var a = document.getElementById('vzBack');
+  a.setAttribute('href', 'share-preview.html?event=' + from + (c.jobs.indexOf(job) !== -1 ? '&job=' + job : ''));
+  document.getElementById('vzBackCity').textContent = c.city;
+  a.hidden = false;
+})();
+</script>
+</body>
+</html>
