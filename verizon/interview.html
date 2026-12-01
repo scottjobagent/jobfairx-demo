@@ -255,7 +255,11 @@ body { font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
 .iv-side-panel{display:flex;transform:translateX(100%);visibility:hidden;transition:transform .3s ease,visibility 0s linear .3s}
 .iv-side-panel.open{display:flex;transform:none;visibility:visible;transition:transform .3s ease,visibility 0s linear 0s}
 /* AI notes: the panel says AI is taking notes; the typing box is not used */
-#notesPanel .notes-info,#notesPanel .notes-editor,#notesPanel #notesAutosave{display:none!important}
+body:not(.vz-ai-off) #notesPanel .notes-info,body:not(.vz-ai-off) #notesPanel .notes-editor,body:not(.vz-ai-off) #notesPanel #notesAutosave{display:none!important}
+body.vz-ai-off .ai-notes-status{display:none!important}
+/* AI notes on or off (the address ending in &ai=off = off): which words and which label show */
+body.vz-ai-off .vz-when-on,body:not(.vz-ai-off) .vz-when-off{display:none}
+body.vz-ai-off .iv-ai-on,body.vz-ai-off .vz-ai-tip{display:none!important}
 .ai-notes-status{display:flex;gap:12px;align-items:flex-start;margin:20px;padding:16px;border:1px solid #e4e2e0;border-radius:12px;background:#fff}
 .ai-notes-status .ai-dot{flex:none;width:10px;height:10px;border-radius:50%;background:#16A34A;margin-top:6px;box-shadow:0 0 0 4px rgba(22,163,74,.15)}
 .ai-notes-status b{display:block;font-size:15px;color:#2d2d2d}
@@ -264,11 +268,15 @@ body { font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
 .iv-toolbar-left{position:absolute;left:20px;top:0;bottom:0;display:flex;align-items:center}
 .iv-toolbar-left .iv-floating-timer{position:static;transform:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;border-radius:0;box-shadow:none;z-index:auto}
 /* AI notes can't be opened during the interview; hovering shows what it does */
-#notesPanelBtn{position:relative;cursor:default}
-#notesPanelBtn:hover{background:transparent;color:#595959}
-.vz-ai-tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);width:260px;background:#2d2d2d;color:#fff;font-size:13px;line-height:1.45;font-weight:400;text-align:left;white-space:normal;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;pointer-events:none;z-index:50}
+#notesPanelBtn{position:relative}
+body:not(.vz-ai-off) #notesPanelBtn{cursor:default}
+body:not(.vz-ai-off) #notesPanelBtn:hover{background:transparent;color:#595959}
+/* Scott, November 30, 2026: the message opens to the LEFT of AI notes, inside the bottom bar ("It should go to the left,
+   not up"), so it never covers a face */
+.vz-ai-tip{position:absolute;top:50%;right:calc(100% + 12px);transform:translateY(-50%);width:260px;background:#2d2d2d;color:#fff;font-size:13px;line-height:1.45;font-weight:400;text-align:left;white-space:normal;padding:10px 12px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;pointer-events:none;z-index:50}
 .vz-ai-tip b{display:block;font-weight:700;margin-bottom:2px}
-.vz-ai-tip:after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#2d2d2d}
+.vz-ai-tip:after{content:"";position:absolute;top:50%;left:100%;margin-top:-6px;border:6px solid transparent;border-left-color:#2d2d2d}
+@media (max-width:1100px){.vz-ai-tip{width:200px}}
 #notesPanelBtn:hover .vz-ai-tip,#notesPanelBtn:focus-visible .vz-ai-tip{opacity:1;visibility:visible;transition:opacity .15s ease,visibility 0s linear 0s}
 </style>
 </head>
@@ -320,7 +328,7 @@ body { font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
     <!-- ═══ NOTES PANEL ═══ -->
     <div class="iv-side-panel" id="notesPanel">
       <div class="iv-panel-header">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg> AI notes</h3>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg> <span class="vz-when-on">AI notes</span><span class="vz-when-off">Notes</span></h3>
         <button class="iv-panel-close" onclick="closePanel()">&times;</button>
       </div>
       <div class="iv-panel-body" style="display:flex;flex-direction:column;">
@@ -453,7 +461,7 @@ body { font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, sans-serif; 
       </div>
     </div>
     <div class="iv-toolbar-right">
-      <button class="iv-tool-btn" id="notesPanelBtn" type="button" aria-describedby="vzAiTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg> AI notes<span class="vz-ai-tip" id="vzAiTip" aria-hidden="true"><b>AI is taking notes</b>Notes and a summary will be ready after the interview.</span></button>
+      <button class="iv-tool-btn" onclick="vzNotes()" id="notesPanelBtn" type="button" aria-describedby="vzAiTip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg> <span class="vz-when-on">AI notes</span><span class="vz-when-off">Notes</span><span class="vz-ai-tip" id="vzAiTip" aria-hidden="true"><b>AI is taking notes</b>Notes and a summary will be ready after the interview.</span></button>
       <button class="iv-tool-btn" onclick="togglePanel('resume')" id="resumePanelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> Resume</button>
       <button class="iv-tool-btn" onclick="togglePanel('chat')" id="chatPanelBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> Chat</button>
     </div>
@@ -744,6 +752,9 @@ document.getElementById('recModal').addEventListener('click', function(e) {
 </script>
 
 <script id="verizon-demo-faces">
+/* AI notes on (default) or off (&ai=off in the address; nothing is saved in the browser), as on healthcare */
+if (/(^|[?&])ai=off(&|$)/.test(location.search.slice(1))) document.body.classList.add('vz-ai-off');
+function vzNotes(){ if (document.body.classList.contains('vz-ai-off')) togglePanel('notes'); }
 /* Scott, November 20, 2026: real faces in the interview room (photos from the live JobFairX site,
    made-up demo names), AI notes, and the camera button. */
 (function(){
